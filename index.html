@@ -347,7 +347,7 @@ if (day >= 2 && day <= 8) {
 
 const targetDate = new Date(2026, 11, day);
 
-const previewAllDays = false; // 本番公開用
+const previewAllDays = true; // テスト環境用
 if (!previewAllDays && targetDate > today) {
          image.style.display = "none";
          image.src = "";
