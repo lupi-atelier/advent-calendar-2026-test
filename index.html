@@ -275,7 +275,24 @@ footer {
      transform: translateX(3px) !important;
      }
 }
+    
+/* スマホ表示の調整 */
+@media (max-width: 600px) {
 
+    /* 21日以降の冒頭タイトル */
+    #modal-extra > div:first-child > p:first-child {
+        text-align: center !important;
+        font-size: 11px !important;
+        letter-spacing: 1px !important;
+        line-height: 1.4 !important;
+    }
+
+    /* モーダル下部の扉の日付 */
+    #modal-door-number {
+        font-size: 22px !important;
+    }
+
+}
 </style>
 </head>
 <body>
