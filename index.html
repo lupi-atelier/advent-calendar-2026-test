@@ -410,8 +410,10 @@ if (day >= 2 && day <= 8) {
 
 const targetDate = new Date(2026, 11, day);
 
+const lockAllDays = true; // テスト環境：全扉ロック
 const previewAllDays = true; // テスト環境用
-if (!previewAllDays && targetDate > today) {
+
+if (lockAllDays || (!previewAllDays && targetDate > today)) {
          image.style.display = "none";
          image.src = "";
 
