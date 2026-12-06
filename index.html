@@ -276,34 +276,38 @@ footer {
      }
 }
     
-/* スマホ表示の調整 */
-@media (max-width: 600px) {
-
-    /* 21日以降の冒頭タイトル */
-    #modal-extra p[style*="letter-spacing"] {
-    font-size: 10px !important;
-    letter-spacing: 0.5px !important;
-    line-height: 1.4 !important;
-    white-space: nowrap !important;
-}
-    
-/* スマホ：タイトルの飾り線を非表示 */
-#modal-extra > div:first-child p:nth-child(2) {
+/* 9日以降の冒頭タイトル共通設定 */
+#modal-extra .calendar-intro-title {
     text-align: center !important;
+    color: #777b9d !important;
     font-size: 21px !important;
+    font-weight: bold !important;
     line-height: 1.5 !important;
 }
 
-#modal-extra > div:first-child p:nth-child(2)::before,
-#modal-extra > div:first-child p:nth-child(2)::after {
-    display: none !important;
+#modal-extra .calendar-title-decoration {
+    display: inline;
 }
-    
+
+/* スマホ表示の調整 */
+@media (max-width: 600px) {
+    /* MY FAMILY / Episode 表記 */
+    #modal-extra p[style*="letter-spacing"] {
+        font-size: 10px !important;
+        letter-spacing: 0.5px !important;
+        line-height: 1.4 !important;
+        white-space: nowrap !important;
+    }
+
+    /* タイトルの左右の飾り線だけを非表示。文字サイズは21pxのまま */
+    #modal-extra .calendar-title-decoration {
+        display: none !important;
+    }
+
     /* モーダル下部の扉の日付 */
     #modal-door-number {
         font-size: 13px !important;
     }
-
 }
 </style>
 </head>
@@ -2131,6 +2135,29 @@ extra.innerHTML = `
             day === 31
                 ? "みんな、今年も一緒に過ごしてくれてありがとう!また来年もよろしくね。"
                 : `これは${day}日目の扉。これからどんな物語が待っているかな?`;
+     }
+
+     /* 9日以降：冒頭タイトルの飾り線をスマホだけで隠せるように分離 */
+     if (day >= 9) {
+         extra.querySelectorAll("p, h3").forEach((heading) => {
+             const original = heading.textContent.trim();
+             const match = original.match(/^(───\s*)(.+?)(\s*───)$/);
+             if (!match) return;
+
+             heading.textContent = "";
+             const leftDecoration = document.createElement("span");
+             leftDecoration.className = "calendar-title-decoration";
+             leftDecoration.textContent = match[1];
+
+             const titleText = document.createTextNode(match[2]);
+
+             const rightDecoration = document.createElement("span");
+             rightDecoration.className = "calendar-title-decoration";
+             rightDecoration.textContent = match[3];
+
+             heading.append(leftDecoration, titleText, rightDecoration);
+             heading.classList.add("calendar-intro-title");
+         });
      }
 
      document.getElementById("modal").classList.add("show");
