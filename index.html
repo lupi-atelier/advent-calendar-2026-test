@@ -111,9 +111,10 @@ box-sizing: border-box;
     display: block !important;
     position: absolute;
     top: 38%;
-    left: 50%;
-    width: 100%;
-    transform: translateX(-50%);
+    left: 8px;
+    right: -8px;
+    width: auto;
+    transform: none;
     text-align: center;
     font-size: 28px;
     font-weight: bold;
@@ -220,7 +221,34 @@ footer {
     width: 150px !important;
     height: 150px !important;
 }
+    
+.modal-door-wrap {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+}
 
+#modal-door-number {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1;
+    text-shadow: 0 2px 5px #172b65;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@media (max-width: 600px) {
+    .modal-door-wrap {
+        width: 100px;
+        height: 100px;
+    }
+}
 @media (max-width: 600px) {
     .modal-door {
         width: 100px !important;
@@ -281,14 +309,16 @@ footer {
      <p id="modal-text"></p>
 
      <div id="modal-extra"></div>
-
      
 <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-top:15px;">
 
-    <img class="modal-door"
-     src="./door.png"
-     alt="雪の青い扉"
-     style="object-fit:contain; display:block; margin:0; border-radius:0;">
+ <div class="modal-door-wrap">
+  <img class="modal-door"
+       src="./door.png"
+       alt="雪の青い扉">
+
+  <span id="modal-door-number"></span>
+ </div>
 
     <button class="close"
             onclick="closeModal()"
@@ -319,6 +349,7 @@ function openModal(day) {
      const text = document.getElementById("modal-text");
      const extra = document.getElementById("modal-extra");
      const modalContent = document.querySelector(".modal-content");
+     document.getElementById("modal-door-number").textContent = day;
     
      // 前の表示設定をリセット
     modalContent.style.backgroundColor = "#fff";
