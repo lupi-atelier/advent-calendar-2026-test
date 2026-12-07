@@ -254,6 +254,7 @@ footer {
         width: 100px !important;
         height: 100px !important;
     }
+}
 
 @media (max-width: 480px) {
      .calendar {
@@ -876,10 +877,6 @@ extra.innerHTML = `
   </p>
 
   <div style="text-align:center !important; color:#777b9d;">
-    <h3 style="font-size:21px; margin:0 0 12px; text-align:center !important;">
-      ここからは、マイファミリーの日常
-    </h3>
-
     <p style="color:#9992b5; font-size:13px; margin:0 0 16px !important; text-align:center !important;">
       ─── いつもの場所で、いつもの仲間と ───
     </p>
@@ -1014,10 +1011,6 @@ margin:0 auto 22px;">
   </p>
 
   <div style="text-align:center !important; color:#777b9d;">
-    <h3 style="font-size:21px; margin:0 0 12px; text-align:center !important;">
-      ここからは、マイファミリーのドタバタ劇！
-    </h3>
-
     <p style="color:#9992b5; font-size:13px; margin:0 0 16px !important; text-align:center !important;">
       ─── 笑いあり、ハプニングありの毎日 ───
     </p>
@@ -1727,25 +1720,9 @@ margin:20px 0 0; text-align:left;">
     ところが、こんな会話も……
    </p>
 
-   <p style="margin:0 0 14px;">
-    <strong>ちびルシア</strong><br>
-    「なにこれー！すごーい！これ、売ったら高く売れるよね？」
-   </p>
-
-   <p style="margin:0 0 14px;">
-    <strong>ルピ</strong><br>
-    「えっ。もしかして売るの？」
-   </p>
-
-   <p style="margin:0 0 14px;">
-    <strong>ちびルシア</strong><br>
-    「ふふふ。内緒」
-   </p>
-
-   <p style="margin:0;">
-    <strong>ルシア</strong><br>
-    「こら！そんなことさせません！」
-   </p>
+   <img src="./images/day27_comic.png" alt="フィギュアをめぐるマイファミリーの会話を描いた漫画"
+        style="display:block; width:100%; max-width:560px !important; max-height:none !important;
+        height:auto; object-fit:contain; border-radius:12px; margin:0 auto 22px;">
   </div>
  `;
 
@@ -1818,6 +1795,10 @@ margin:20px 0 0; text-align:left;">
    <p style="margin:0 0 14px;">
     （しばらくして……）
    </p>
+
+   <img src="./images/day28_comic.png" alt="マイファミリーの大掃除を描いた漫画"
+        style="display:block; width:100%; max-width:560px !important; max-height:none !important;
+        height:auto; object-fit:contain; border-radius:12px; margin:0 auto 22px;">
 
    <p style="margin:0 0 14px;">
     <strong>ルピ</strong><br>
@@ -2137,6 +2118,46 @@ extra.innerHTML = `
                 ? "みんな、今年も一緒に過ごしてくれてありがとう!また来年もよろしくね。"
                 : `これは${day}日目の扉。これからどんな物語が待っているかな?`;
      }
+
+     /* 9日以降：PDFレイアウトに合わせてMY FAMILY / Episode表記を統一 */
+      const episodeLabels = {
+          9: "いつもの場所で",
+          10: "お昼寝",
+          11: "お茶会",
+          12: "変身",
+          13: "僕、すごいの！",
+          14: "静かに過ごしたいのに。",
+          15: "気づけば大冒険！",
+          16: "ちゃちゃ丸の特等席",
+          17: "冬のピクニック",
+          18: "冬のおうち時間",
+          19: "温泉旅行",
+          20: "ゲレンデ",
+          21: "ちゃちゃ丸、ダダこねる",
+          22: "迷子",
+          23: "クリスマス準備",
+          24: "デート",
+          25: "クリスマスパーティー",
+          26: "お茶会編",
+          27: "フィギュア編",
+          28: "大掃除編",
+          29: "新しい家族編",
+          30: "それぞれの道編",
+          31: "これから"
+      };
+
+      if (day >= 9 && day <= 31) {
+          const existingFamilyLabel = Array.from(extra.querySelectorAll("p"))
+              .find((paragraph) => paragraph.textContent.includes("MY FAMILY"));
+          const familyLabel = document.createElement("p");
+          familyLabel.textContent = `✧ MY FAMILY${day >= 23 && day <= 25 ? " Special" : ""} ✧  Episode_${episodeLabels[day]}`;
+          familyLabel.style.cssText = "text-align:left; color:#9992b5; font-size:13px; letter-spacing:2px; font-weight:bold; margin:0 0 14px; line-height:1.5;";
+          if (existingFamilyLabel) {
+              existingFamilyLabel.replaceWith(familyLabel);
+          } else {
+              extra.insertBefore(familyLabel, extra.firstChild);
+          }
+      }
 
      /* 9日以降：冒頭タイトルの飾り線をスマホだけで隠せるように分離 */
      if (day >= 9) {
