@@ -290,22 +290,13 @@ footer {
     display: inline;
 }
 
-/* MY FAMILY / Episode：PC・スマホ共通 */
-#modal-extra .family-episode-label {
-    color: #B77F9F !important;
-    font-size: 18px !important;
-    font-weight: bold !important;
-    letter-spacing: 1px !important;
-    line-height: 1.5 !important;
-    text-align: left !important;
-    margin: 0 0 14px !important;
-}
-
 /* スマホ表示の調整 */
 @media (max-width: 600px) {
     /* MY FAMILY / Episode 表記：PC・スマホ共通で読みやすい大きさ */
     #modal-extra .family-episode-label {
         font-size: 18px !important;
+        letter-spacing: 1px !important;
+        line-height: 1.5 !important;
         white-space: normal !important;
     }
 
@@ -2169,82 +2160,98 @@ extra.innerHTML = `
           }
       }
 
-     /* 9日以降：会話・紹介文の共通レイアウト調整 */
-     if (day >= 9 && day <= 31) {
+     /* 9〜12日：名前を独立行にし、直下にセリフを配置 */
+     if (day >= 9 && day <= 12) {
          const speakerNames = ["ルピ", "ルシア", "ちびルシア", "ちゃちゃ丸", "ノワール", "ルード", "テオ"];
+         const paragraphs = Array.from(extra.querySelectorAll("p"));
 
-         // 名前だけの段落＋次のセリフ段落をひとつの会話ブロックにまとめる（9〜12日など）
-         Array.from(extra.querySelectorAll("p")).forEach((nameP) => {
+         for (let i = 0; i < paragraphs.length - 1; i++) {
+             const nameP = paragraphs[i];
+             const nextP = paragraphs[i + 1];
+             if (!nameP.isConnected || !nextP.isConnected) continue;
+
+             const speaker = nameP.textContent.trim();
+             if (!speakerNames.includes(speaker)) continue;
+             if (nextP.tagName !== "P") continue;
+             if (!/^[「『]/.test(nextP.textContent.trim())) continue;
+
+             // 既に整形済みの組は二重に囲まない
+             if (nameP.parentElement?.classList.contains("day9-12-dialogue")) continue;
+
+             const pair = document.createElement("div");
+             pair.className = "day9-12-dialogue";
+             pair.style.cssText = "display:block !important; width:100%; margin:0 0 12px; padding:0; text-align:left;";
+
+             nameP.style.cssText += ";display:block !important; width:100%; margin:0 !important; padding:0 !important; font-weight:bold !important; line-height:1.35 !important; text-align:left !important;";
+             nextP.style.cssText += ";display:block !important; width:100%; margin:0 !important; padding:0 !important; font-weight:normal !important; line-height:1.55 !important; text-align:left !important;";
+             nameP.querySelectorAll("strong,b").forEach(el => el.style.setProperty("font-weight", "bold", "important"));
+             nextP.querySelectorAll("strong,b").forEach(el => el.style.setProperty("font-weight", "normal", "important"));
+
+             nameP.before(pair);
+             pair.append(nameP, nextP);
+             i++;
+         }
+     }
+
+     /* 9日以降：会話・紹介文の最終レイアウト調整 */
+     if (day >= 13 && day <= 31) {
+         const speakerNames = ["ルピ", "ルシア", "ちびルシア", "ちゃちゃ丸", "ノワール", "ルード", "テオ"];
+         const paragraphs = Array.from(extra.querySelectorAll("p"));
+
+         // 名前だけの段落と直後のセリフ段落をひとつにまとめる
+         for (let i = 0; i < paragraphs.length; i++) {
+             const nameP = paragraphs[i];
              const name = nameP.textContent.trim();
-             if (!speakerNames.includes(name) || nameP.querySelector("br")) return;
+             if (!speakerNames.includes(name) || nameP.querySelector("br")) continue;
              const next = nameP.nextElementSibling;
-             if (!next || next.tagName !== "P" || !/^[「『]/.test(next.textContent.trim())) return;
-             const label = document.createElement("strong");
-             label.textContent = name;
+             if (!next || next.tagName !== "P") continue;
+             const nextText = next.textContent.trim();
+             if (!/^[「『]/.test(nextText)) continue;
+
+             const speaker = document.createElement("strong");
+             speaker.textContent = name;
              nameP.textContent = "";
-             nameP.append(label, document.createElement("br"));
+             nameP.append(speaker, document.createElement("br"));
+             // セリフのHTML装飾はそのまま移す
              while (next.firstChild) nameP.append(next.firstChild);
              next.remove();
-         });
-
-         // 「名前＋セリフ」段落を統一。名前の直後の改行だけを除き、セリフは通常の太さにする。
-         Array.from(extra.querySelectorAll("p")).forEach((p) => {
-             const rawText = p.textContent.replace(/\u00a0/g, " ").trim();
-             const speaker = speakerNames.find(name => rawText === name || rawText.startsWith(name));
-             if (!speaker) return;
-             let label = null;
-             for (const node of Array.from(p.childNodes)) {
-                 if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
-                     const before = node.textContent;
-                     const index = before.indexOf(speaker);
-                     if (index >= 0) {
-                         const prefix = before.slice(0, index);
-                         const suffix = before.slice(index + speaker.length);
-                         label = document.createElement("strong");
-                         label.textContent = speaker;
-                         const fragment = document.createDocumentFragment();
-                         if (prefix) fragment.append(document.createTextNode(prefix));
-                         fragment.append(label);
-                         if (suffix) fragment.append(document.createTextNode(suffix));
-                         node.replaceWith(fragment);
-                         break;
-                     }
-                 } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName === "STRONG" && node.textContent.trim() === speaker) {
-                     label = node;
-                     break;
-                 }
-             }
-             if (!label) {
-                 const existing = p.querySelector("strong");
-                 if (existing && existing.textContent.trim() === speaker) label = existing;
-             }
-             if (!label) return;
-             let afterLabel = label.nextSibling;
-             while (afterLabel && afterLabel.nodeType === Node.TEXT_NODE && !afterLabel.textContent.trim()) {
-                 const next = afterLabel.nextSibling;
-                 afterLabel.remove();
-                 afterLabel = next;
-             }
-             if (afterLabel && afterLabel.nodeType === Node.ELEMENT_NODE && afterLabel.tagName === "BR") afterLabel.remove();
-             p.style.setProperty("font-weight", "normal", "important");
-             p.style.setProperty("line-height", "1.55", "important");
-             p.style.setProperty("margin-top", "0", "important");
-             p.style.setProperty("margin-bottom", "10px", "important");
-             label.style.setProperty("font-weight", "bold", "important");
-         });
-
-         // 9日：冒頭の紹介文、指定位置で段落を分ける
-         if (day === 9) {
-             const intro = Array.from(extra.querySelectorAll("div")).find(el => el.textContent.includes("いつもの場所で、いつもの仲間と。") && el.children.length >= 4);
-             if (intro && intro.children[1]) intro.children[1].style.setProperty("margin-bottom", "12px", "important");
+             nameP.style.fontWeight = "normal";
+             nameP.style.lineHeight = "1.55";
+             nameP.style.margin = "0 0 10px";
+             paragraphs.splice(i + 1, 1);
          }
 
-         // 17日：紹介文2行目の後に段落間隔。画像前の小見出しは削除。
+         // すでに「名前＋改行＋セリフ」になっている会話も、セリフだけ通常の太さに
+         extra.querySelectorAll("p").forEach((p) => {
+             const firstLine = (p.innerText || p.textContent).split(/\n|<br\s*\/?\s*>/i)[0].trim();
+             if (!speakerNames.includes(firstLine) || !p.querySelector("br")) return;
+             p.style.fontWeight = "normal";
+             p.style.lineHeight = "1.55";
+             p.style.marginBottom = "10px";
+             let firstStrong = p.querySelector("strong");
+             if (!firstStrong) {
+                 const firstNode = p.firstChild;
+                 if (firstNode && firstNode.nodeType === Node.TEXT_NODE && firstNode.textContent.trim() === firstLine) {
+                     firstStrong = document.createElement("strong");
+                     firstStrong.textContent = firstLine;
+                     firstNode.replaceWith(firstStrong);
+                 }
+             }
+             if (firstStrong) firstStrong.style.fontWeight = "bold";
+         });
+
+         // 9日：冒頭2行のあとに段落の間隔を追加
+         if (day === 9) {
+             const intro = Array.from(extra.querySelectorAll("div")).find(el => el.textContent.includes("いつもの場所で、いつもの仲間と。") && el.children.length >= 4);
+             if (intro && intro.children[1]) intro.children[1].style.marginBottom = "12px";
+         }
+
+         // 17日：紹介文の2行目のあとに段落間隔を追加し、画像上の小見出しを削除
          if (day === 17) {
              const intro = extra.querySelector(".day17-intro");
              if (intro) {
                  const introLines = intro.querySelectorAll("div[style*='font-size:15px'] p");
-                 if (introLines[1]) introLines[1].style.setProperty("margin-bottom", "12px", "important");
+                 if (introLines[1]) introLines[1].style.marginBottom = "12px";
              }
              Array.from(extra.querySelectorAll("p")).forEach(p => {
                  if (p.textContent.trim() === "雪景色の公園で冬のピクニック") p.remove();
@@ -2252,30 +2259,20 @@ extra.innerHTML = `
          }
 
          // 16・18・19・20日：指定された見出し＋説明文を中央揃え
-         if (day === 16) {
-             const heading = Array.from(extra.querySelectorAll("p")).find(p => p.textContent.trim() === "ちゃちゃ丸の特等席");
-             const description = heading ? heading.nextElementSibling : null;
-             if (heading) {
-                 heading.style.setProperty("text-align", "center", "important");
-                 heading.style.setProperty("font-weight", "bold", "important");
-             }
-             if (description) {
-                 description.style.setProperty("text-align", "center", "important");
-                 description.querySelectorAll("p").forEach(p => p.style.setProperty("text-align", "center", "important"));
-             }
-         }
-
-         if ([18, 19, 20].includes(day)) {
-             const intro = extra.firstElementChild;
+         if ([16, 18, 19, 20].includes(day)) {
+             const intro = day === 16 ? extra.querySelector("div[style*='font-size:15px']")?.parentElement : extra.firstElementChild;
              if (intro) {
-                 intro.style.setProperty("text-align", "center", "important");
-                 intro.querySelectorAll("p, div").forEach(el => el.style.setProperty("text-align", "center", "important"));
+                 intro.style.textAlign = "center";
                  const heading = intro.querySelector("p");
-                 if (heading) heading.style.setProperty("font-weight", "bold", "important");
+                 if (heading) {
+                     heading.style.textAlign = "center";
+                     heading.style.fontWeight = "bold";
+                 }
+                 intro.querySelectorAll("p").forEach(p => p.style.textAlign = "center");
              }
          }
 
-         // 28日：最後の説明3段落を中央揃え。結びの直前に段落間隔を追加。
+         // 28日：締めの説明3段落を中央揃え、結びの前に段落間隔
          if (day === 28) {
              const endingTexts = [
                  "ちゃちゃ丸は少し離れたところから見守り、テオもみんなの様子を気にかけています。",
@@ -2283,8 +2280,8 @@ extra.innerHTML = `
                  "こうして、なんとか大掃除は終了。"
              ];
              const ending = endingTexts.map(t => Array.from(extra.querySelectorAll("p")).find(p => p.textContent.trim() === t));
-             ending.forEach(p => { if (p) p.style.setProperty("text-align", "center", "important"); });
-             if (ending[1]) ending[1].style.setProperty("margin-bottom", "20px", "important");
+             ending.forEach(p => { if (p) p.style.textAlign = "center"; });
+             if (ending[1]) ending[1].style.marginBottom = "20px";
          }
      }
 
