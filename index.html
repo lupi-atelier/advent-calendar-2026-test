@@ -292,12 +292,23 @@ footer {
 
 /* スマホ表示の調整 */
 @media (max-width: 600px) {
-    /* MY FAMILY / Episode 表記：PC・スマホ共通で読みやすい大きさ */
+    /* MY FAMILY / Episode 表記：スマホでは2段・中央揃え */
     #modal-extra .family-episode-label {
-        font-size: 18px !important;
-        letter-spacing: 1px !important;
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box;
+        font-size: 15px !important;
+        letter-spacing: 0.5px !important;
         line-height: 1.5 !important;
         white-space: normal !important;
+        text-align: center !important;
+    }
+
+    #modal-extra .family-episode-label .family-episode-family,
+    #modal-extra .family-episode-label .family-episode-name {
+        display: block !important;
+        white-space: nowrap !important;
+        text-align: center !important;
     }
 
     /* タイトルの左右の飾り線だけを非表示。文字サイズは21pxのまま */
@@ -2148,9 +2159,18 @@ extra.innerHTML = `
           const existingFamilyLabel = Array.from(extra.querySelectorAll("p"))
               .find((paragraph) => paragraph.textContent.includes("MY FAMILY"));
           const familyLabel = document.createElement("p");
-          familyLabel.textContent = `✧ MY FAMILY${day >= 23 && day <= 25 ? " Special" : ""} ✧  Episode_${episodeLabels[day]}`;
           familyLabel.className = "family-episode-label";
           familyLabel.style.cssText = "text-align:left; color:#B77F9F; font-size:18px; letter-spacing:1px; font-weight:bold; margin:0 0 14px; line-height:1.5;";
+
+          const familyName = document.createElement("span");
+          familyName.className = "family-episode-family";
+          familyName.textContent = `✧ MY FAMILY${day >= 23 && day <= 25 ? " Special" : ""} ✧`;
+
+          const episodeName = document.createElement("span");
+          episodeName.className = "family-episode-name";
+          episodeName.textContent = `Episode_${episodeLabels[day]}`;
+
+          familyLabel.append(familyName, episodeName);
           if (existingFamilyLabel) {
               existingFamilyLabel.replaceWith(familyLabel);
           } else {
