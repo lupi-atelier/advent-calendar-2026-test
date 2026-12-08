@@ -2193,7 +2193,7 @@ extra.innerHTML = `
      }
 
      /* 9日以降：会話・紹介文の最終レイアウト調整 */
-     if (day >= 13 && day <= 31) {
+     if (day >= 13 && day <= 23) {
          const speakerNames = ["ルピ", "ルシア", "ちびルシア", "ちゃちゃ丸", "ノワール", "ルード", "テオ"];
          const paragraphs = Array.from(extra.querySelectorAll("p"));
 
@@ -2209,14 +2209,17 @@ extra.innerHTML = `
 
              const speaker = document.createElement("strong");
              speaker.textContent = name;
-             nameP.textContent = "";
-             nameP.append(speaker, document.createElement("br"));
+             speaker.style.cssText = "display:block !important; font-weight:bold !important; margin:0 !important; padding:0 !important; line-height:1.5 !important;";
+
+             const speech = document.createElement("span");
+             speech.style.cssText = "display:block !important; font-weight:normal !important; margin:0 !important; padding:0 !important; line-height:1.5 !important;";
              // セリフのHTML装飾はそのまま移す
-             while (next.firstChild) nameP.append(next.firstChild);
+             while (next.firstChild) speech.append(next.firstChild);
+
+             nameP.textContent = "";
+             nameP.append(speaker, speech);
+             nameP.style.cssText += ";display:block !important; font-weight:normal !important; line-height:1.5 !important; margin:0 0 10px !important; padding:0 !important;";
              next.remove();
-             nameP.style.fontWeight = "normal";
-             nameP.style.lineHeight = "1.55";
-             nameP.style.margin = "0 0 10px";
              paragraphs.splice(i + 1, 1);
          }
 
