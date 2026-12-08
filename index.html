@@ -2252,7 +2252,7 @@ extra.innerHTML = `
 
          // 16・18・19・20日：指定された見出し＋説明文を中央揃え
          if ([16, 18, 19, 20].includes(day)) {
-             const intro = day === 16 ? extra.querySelector("div[style*='font-size:15px']")?.parentElement : extra.firstElementChild;
+             const intro = day === 16 ? extra.querySelector("div[style*='font-size:15px']") : extra.firstElementChild;
              if (intro) {
                  intro.style.textAlign = "center";
                  const heading = intro.querySelector("p");
