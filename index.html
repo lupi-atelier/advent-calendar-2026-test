@@ -1136,7 +1136,7 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
 !important; height:auto; object-fit:contain; border-radius:12px; margin:0 auto 22px;">
     <p style="font-weight:bold !important; color:#777b9d; font-size:17px; line-height:1.4; margin:20px 0 0; text-align:left !important; display:block !important; white-space:normal !important;">
 <strong style="display:block !important; text-align:left !important; font-weight:bold !important; margin:0 !important; padding:0 !important;">ちゃちゃ丸</strong><span style="display:block !important; text-align:left !important; font-weight:normal !important; margin:0 !important; padding:0 !important;">「ここはちゃちゃ丸の特等席にゃ!」</span></p>
-`;
+
 } else if (day === 17) {
   image.style.display = "none";
   image.src = "";
@@ -1175,7 +1175,7 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 20px;">
 
-    <p style="line-height:2; text-align:center; margin:0 0 22px;">
+    <p style="line-height:2; text-align:left; margin:0 0 22px;">
        今日は冬でも少し暖かい日。<br>
        せっかくなので、みんなでピクニックにきました。
     </p>
@@ -1198,17 +1198,14 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
   text.textContent = "";
 
   extra.innerHTML = `
-    <p style="font-weight:bold; color:#777b9d; font-size:17px; margin:0 0 8px; text-align:center !important;">
+    <div style="margin-bottom:20px;">
+       <p style="font-weight:bold; color:#777b9d; font-size:19px;">
         こたつでぬくぬく、冬のおうち時間
-    </p>
-
-    <div style="color:#777b9d; font-size:15px; line-height:1.5; margin:0 0 22px; text-align:center !important;">
-        <div style="margin:0; padding:0;">
-            冬は寒いので、基本お部屋の中。
-        </div>
-        <div style="margin:0; padding:0;">
-            みんな好きなことをして、のんびり過ごしています。
-        </div>
+       </p>
+       <p style="line-height:2;">
+        冬は寒いので、基本お部屋の中。<br>
+        みんな好きなことをして、のんびり過ごしています。
+       </p>
     </div>
 
     <img src="./images/day18_main_kotatsu.png"
@@ -1235,17 +1232,14 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
   text.textContent = "";
 
   extra.innerHTML = `
-    <p style="font-weight:bold; color:#777b9d; font-size:17px; margin:0 0 8px; text-align:center !important;">
+    <div style="margin-bottom:20px;">
+       <p style="font-weight:bold; color:#777b9d; font-size:19px;">
         温泉旅行は、思いがけないことだらけ
-    </p>
-
-    <div style="color:#777b9d; font-size:15px; line-height:1.5; margin:0 0 22px; text-align:center !important;">
-        <div style="margin:0; padding:0;">
-            今日はみんなで旅行に来ました。
-        </div>
-        <div style="margin:0; padding:0;">
-            2泊3日、楽しい思い出をたくさん作りたいと思います。
-        </div>
+       </p>
+       <p style="line-height:2;">
+        今日はみんなで旅行に来ました。<br>
+        2泊3日、楽しい思い出をたくさん作りたいと思います。
+       </p>
     </div>
 
     <img src="./images/day19_main_onsen_trip.png"
@@ -1272,17 +1266,14 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
   text.textContent = "";
 
   extra.innerHTML = `
-    <p style="font-weight:bold; color:#777b9d; font-size:17px; margin:0 0 8px; text-align:center !important;">
+    <div style="margin-bottom:20px;">
+       <p style="font-weight:bold; color:#777b9d; font-size:19px;">
         ゲレンデで満喫!思いがけない同行者
-    </p>
-
-    <div style="color:#777b9d; font-size:15px; line-height:1.5; margin:0 0 22px; text-align:center !important;">
-        <div style="margin:0; padding:0;">
-            みんなで雪山へ!
-        </div>
-        <div style="margin:0; padding:0;">
-            スノーボードにそり遊び、それぞれ好きな楽しみ方で冬のゲレンデを満喫します。
-        </div>
+       </p>
+       <p style="line-height:2;">
+        みんなで雪山へ!<br>
+        スノーボードにそり遊び、それぞれ好きな楽しみ方で冬のゲレンデを満喫します。
+       </p>
     </div>
 
     <img src="./images/day20_main_snowboard.png"
@@ -1291,13 +1282,13 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
           max-height:none !important; height:auto; object-fit:contain;
           border-radius:12px; margin:0 auto 22px;">
 
-    <img src="./images/day20_comic_ski_trip.png"
+         <img src="./images/day20_comic_ski_trip.png"
           alt="スノーボードとそり遊びを楽しむ4コマ漫画"
           style="display:block; width:100%; max-width:560px !important;
           max-height:none !important; height:auto; object-fit:contain;
           border-radius:12px; margin:0 auto 22px;">
 
-    <p style="font-weight:bold !important; color:#777b9d; font-size:17px; line-height:1.4;
+         <p style="font-weight:bold !important; color:#777b9d; font-size:17px; line-height:1.4;
        margin:20px 0 0; text-align:left; display:block !important; white-space:normal !important;"><strong style="display:block !important; font-weight:bold !important; margin:0 !important; padding:0 !important;">ルピ</strong><span style="display:block !important; font-weight:normal !important; margin:0 !important; padding:0 !important;">「結局、みんな揃っちゃったね。」</span></p>
      `;
 
@@ -1332,16 +1323,16 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 22px;">
 
-  <p style="font-size:15px; line-height:1.4; margin:0 0 22px;">
-    <strong>ルピ</strong><br>
-    「ちゃちゃ丸、ごめんね。人もたくさんいるし、連れて行けないのよ」<br>
-    「お土産買って帰ってくるから、待っててね」
-</p>
+  <p style="font-size:15px; line-height:1.8; margin:0 0 14px;">
+   <strong>ルピ</strong><br>
+   「ちゃちゃ丸、ごめんね。人もたくさんいるし、連れて行けないのよ」<br>
+   「お土産買って帰ってくるから、待っててね」
+  </p>
 
-<p style="font-size:15px; line-height:1.4; margin:0 0 22px;">
-    <strong>ちゃちゃ丸</strong><br>
-    「にゃーーー！」
-</p>
+  <p style="font-size:15px; line-height:1.8; margin:0 0 22px;">
+   <strong>ちゃちゃ丸</strong><br>
+   「にゃーーー！」
+  </p>
 
   <img src="./images/day21_comic.png"
        alt="お買い物の日の4コマ漫画"
@@ -1366,19 +1357,15 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 22px;">
 
-  <div style="font-size:15px; line-height:1.4; color:#777b9d; margin:0 0 22px;">
+  <p style="font-size:15px; line-height:1.8; margin:0 0 16px;">
+   <strong>ルシア</strong><br>
+   「さて、次はあっちの店だな。はぐれないようにな。特にちびルシア！」
+  </p>
 
-    <div style="margin:0 0 22px;">
-        <strong style="display:block; margin:0; padding:0;">ルシア</strong>
-        <div style="margin:0; padding:0;">「さて、次はあっちの店だな。はぐれないようにな。特にちびルシア！」</div>
-    </div>
-
-    <div style="margin:0;">
-        <strong style="display:block; margin:0; padding:0;">ちびルシア</strong>
-        <div style="margin:0; padding:0;">「はーい！」</div>
-    </div>
-
-</div>
+  <p style="font-size:15px; line-height:1.8; margin:0 0 22px;">
+   <strong>ちびルシア</strong><br>
+   「はーい！」
+  </p>
 
   <img src="./images/day22_comic.png"
        alt="お買い物中のハプニングを描いた4コマ漫画"
@@ -1420,18 +1407,16 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 22px;">
 
-  <div style="text-align:center !important; color:#777b9d; font-size:15px; line-height:1.5; margin:0 0 22px;">
+  <div style="font-size:15px; line-height:1.9; color:#777b9d; margin:0 0 20px;">
+ <p style="margin:0 0 12px; text-align:center !important;">
+  <strong>クリスマスに向けて、みんなでツリーの飾りつけ！</strong><br>
+  ちびルシアも張り切ってお手伝い。<br>
+  ちゃちゃ丸もキラキラした飾りが気になるようです。
+ </p>
 
-    <p style="font-weight:bold; margin:0 0 22px; padding:0; text-align:center !important;">
-        クリスマスに向けて、みんなでツリーの飾りつけ！
-    </p>
-
-    <div style="font-weight:normal; line-height:1.5; margin:0; padding:0;">
-        <div style="margin:0; padding:0;">ちびルシアも張り切ってお手伝い。</div>
-        <div style="margin:0 0 22px; padding:0;">ちゃちゃ丸もキラキラした飾りが気になるようです。</div>
-        <div style="margin:0; padding:0;">ところが、楽しい飾りつけは思わぬハプニングに……？</div>
-    </div>
-
+ <p style="margin:0; text-align:center !important;">
+  ところが、楽しい飾りつけは思わぬハプニングに……？
+ </p>
 </div>
 
   <img src="./images/day23_comic.png"
@@ -1475,24 +1460,22 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 22px;">
 
-  <div style="font-size:15px; line-height:1.4; color:#777b9d; margin:0 0 22px;">
+  <div style="font-size:15px; line-height:1.8; color:#777b9d; margin:0 0 22px;">
+   <p style="margin:0 0 14px;">
+    <strong>ルピ</strong><br>
+    「ねえ、手袋がお揃いって、なんだかうれしいね♪」
+   </p>
 
-    <div style="margin:0 0 22px;">
-        <strong style="display:block; margin:0; padding:0;">ルピ</strong>
-        <div style="margin:0; padding:0;">「ねえ、手袋がお揃いって、なんだかうれしいね♪」</div>
-    </div>
+   <p style="margin:0 0 14px;">
+    <strong>ルシア</strong><br>
+    「そうだな。これを着けるたびに、今日のことを思い出せそうだ」
+   </p>
 
-    <div style="margin:0 0 22px;">
-        <strong style="display:block; margin:0; padding:0;">ルシア</strong>
-        <div style="margin:0; padding:0;">「そうだな。これを着けるたびに、今日のことを思い出せそうだ」</div>
-    </div>
-
-    <div style="margin:0;">
-        <strong style="display:block; margin:0; padding:0;">ルピ</strong>
-        <div style="margin:0; padding:0;">「ふふっ。大切に使おうね！」</div>
-    </div>
-
-</div>
+   <p style="margin:0;">
+    <strong>ルピ</strong><br>
+    「ふふっ。大切に使おうね！」
+   </p>
+  </div>
 
   <img src="./images/day24_main2.png"
        alt="クリスマスを一緒に過ごすルピとルシア"
@@ -1500,24 +1483,22 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 22px;">
 
-  <div style="font-size:15px; line-height:1.4; color:#777b9d; margin:0 0 22px;">
+  <div style="font-size:15px; line-height:1.8; color:#777b9d; margin:0 0 22px;">
+   <p style="margin:0 0 14px;">
+    <strong>ルピ</strong><br>
+    「今年のクリスマス、ルシアと一緒に過ごせてうれしいな」
+   </p>
 
-    <div style="margin:0 0 22px;">
-        <strong style="display:block; margin:0; padding:0;">ルピ</strong>
-        <div style="margin:0; padding:0;">「今年のクリスマス、ルシアと一緒に過ごせてうれしいな」</div>
-    </div>
+   <p style="margin:0 0 14px;">
+    <strong>ルシア</strong><br>
+    「来年も、その先も……ずっと一緒にいよう」
+   </p>
 
-    <div style="margin:0 0 22px;">
-        <strong style="display:block; margin:0; padding:0;">ルシア</strong>
-        <div style="margin:0; padding:0;">「来年も、その先も……ずっと一緒にいよう」</div>
-    </div>
-
-    <div style="margin:0;">
-        <strong style="display:block; margin:0; padding:0;">ルピ</strong>
-        <div style="margin:0; padding:0;">「うん。約束ね♪」</div>
-    </div>
-
-</div>
+   <p style="margin:0;">
+    <strong>ルピ</strong><br>
+    「うん。約束ね♪」
+   </p>
+  </div>
 
   <img src="./images/day24_comic.png"
        alt="ルピとルシアのクリスマスを描いた6コマ漫画"
@@ -1559,23 +1540,22 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 22px;">
 
-<div style="font-size:15px; line-height:1.5; color:#777b9d; text-align:center !important; margin:0 0 20px;">
+  <div style="font-size:15px; line-height:1.8; color:#777b9d; text-align:center !important; margin:0 0 20px;">
 
-    <p style="font-weight:bold; font-size:17px; color:#777b9d; text-align:center !important; margin:0 0 14px;">
-        待ちに待ったプレゼントの時間！
-    </p>
+   <p style="font-weight:bold; font-size:17px; color:#777b9d; text-align:center !important; margin:0 0 12px !important;">
+ 待ちに待ったプレゼントの時間！
+</p>
 
-    <p style="margin:0 0 14px; text-align:center !important;">
-        みんなが楽しみにしていたクリスマスプレゼント。<br>
-        それぞれのプレゼントを開けると、そこには素敵な贈り物がいっぱい！
-    </p>
+<p style="margin:0 0 14px !important; text-align:center !important; line-height:1.8 !important;">
+ みんなが楽しみにしていたクリスマスプレゼント。<br>
+ それぞれのプレゼントを開けると、そこには素敵な贈り物がいっぱい！
+</p>
 
-    <p style="margin:0; text-align:center !important;">
-        喜ぶみんなの笑顔に、ルピとルシアも思わずにっこり。<br>
-        さて、サンタさんの正体は……？バレてる？
-    </p>
-
-</div>
+<p style="margin:0 !important; text-align:center !important; line-height:1.8 !important;">
+ 喜ぶみんなの笑顔に、ルピとルシアも思わずにっこり。<br>
+ さて、サンタさんの正体は……？バレてる？
+</p>
+  </div>
 
   <img src="./images/day25_comic.png"
        alt="みんなのクリスマスを描いた6コマ漫画"
@@ -1618,29 +1598,27 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 22px;">
 
-    <div style="font-size:15px; line-height:1.8; color:#777b9d; margin:0 0 20px;">
+  <div style="font-size:15px; line-height:1.9; color:#777b9d; margin:0 0 20px;">
 
-   <div style="margin:0 0 14px;">
+   <p style="margin:0 0 14px;">
     <strong>ルード</strong><br>
     「人間の姿で過ごすのも、なかなかいいものだな」
-   </div>
+   </p>
 
-   <div style="margin:0 0 14px;">
+   <p style="margin:0 0 14px;">
     <strong>ちゃちゃ丸</strong><br>
     「でも、今日一日だけなんて寂しいにゃ」
-   </div>
+   </p>
 
-   <div style="margin:0 0 14px;">
+   <p style="margin:0 0 14px;">
     <strong>ノワール</strong><br>
     「だからこそ、今を思いっきり楽しもうではないか」
-   </div>
+   </p>
 
-   <div style="margin:0;">
+   <p style="margin:0;">
     <strong>テオ</strong><br>
     「そうね。せっかくのお茶会だもの！」
-   </div>
-
-  </div>
+   </p>
   </div>
  `;
 
@@ -1676,49 +1654,47 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 22px;">
 
-    <div style="font-size:15px; line-height:1.8; color:#777b9d; margin:0 0 20px;">
+  <div style="font-size:15px; line-height:1.9; color:#777b9d; margin:0 0 20px;">
 
-   <div style="margin:0 0 14px;">
+   <p style="margin:0 0 14px;">
     <strong>ルピ</strong><br>
     「わぁ！みんな、フィギュアになっちゃった！」
-   </div>
+   </p>
 
-   <div style="margin:0 0 14px;">
+   <p style="margin:0 0 14px;">
     <strong>ちびルシア</strong><br>
     「ぼくのフィギュア、かっこいいー！」
-   </div>
+   </p>
 
-   <div style="margin:0 0 14px;">
+   <p style="margin:0 0 14px;">
     <strong>ちゃちゃ丸</strong><br>
     「僕もいるにゃ！かわいいにゃ〜♪」
-   </div>
+   </p>
 
-   <div style="margin:0 0 14px;">
+   <p style="margin:0 0 14px;">
     <strong>ルシア</strong><br>
     「……自分の姿をこうして見るのは、なんだか不思議だな」
-   </div>
+   </p>
 
-   <div style="margin:0 0 14px;">
+   <p style="margin:0 0 14px;">
     <strong>ノワール</strong><br>
     「ふむ。なかなか精巧にできているじゃないか」
-   </div>
+   </p>
 
-   <div style="margin:0 0 14px;">
+   <p style="margin:0 0 14px;">
     <strong>ルード</strong><br>
     「おっ！これ、俺じゃん！なかなかいい感じだな！」
-   </div>
+   </p>
 
-   <div style="margin:0 0 14px;">
+   <p style="margin:0 0 14px;">
     <strong>テオ</strong><br>
     「みんな、小さくなっても素敵ですね。私も嬉しいです！」
-   </div>
+   </p>
 
-   <div style="margin:0 0 14px;">
+   <p style="margin:0 0 22px;">
     <strong>ルピ</strong><br>
     「ふふっ。みんな、それぞれ自分のフィギュアが気に入ったみたいだね！」
-   </div>
-
-  </div>
+   </p>
 
    <p style="margin:0 0 14px;">
     ところが、こんな会話も……
@@ -1764,67 +1740,66 @@ margin:20px 0 0; text-align:left; display:block !important; white-space:normal !
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 22px;">
 
-<div style="font-size:15px; line-height:1.8; color:#777b9d; margin:0 0 20px;">
+  <div style="font-size:15px; line-height:1.4; color:#777b9d; margin:0 0 20px;">
 
-<p style="margin:0 0 14px;">
-<strong>ルピ</strong><br>
-「さぁ。今日は大掃除するよー。きれいなお部屋にして来年を迎えようね！」
-</p>
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
+    <strong>ルピ</strong><br>
+    「さぁ。今日は大掃除するよー。きれいなお部屋にして来年を迎えようね！」
+   </p>
 
-<p style="margin:0 0 14px;">
-<strong>ちびルシア</strong><br>
-「おー！！まかせてー！お部屋キレイキレイ！」
-</p>
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
+    <strong>ちびルシア</strong><br>
+    「おー！！まかせてー！お部屋キレイキレイ！」
+   </p>
 
-<p style="margin:0 0 14px;">
-<strong>ルピ</strong><br>
-「ふふっ。頼もしいね！じゃあ、さっそく始めよう！」
-</p>
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
+    <strong>ルピ</strong><br>
+    「ふふっ。頼もしいね！じゃあ、さっそく始めよう！」
+   </p>
 
-<p style="margin:0 0 14px;">
-<strong>ルシア</strong><br>
-「……今度こそ、ちゃんと掃除が終わるといいんだけど」
-</p>
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
+    <strong>ルシア</strong><br>
+    「……今度こそ、ちゃんと掃除が終わるといいんだけど」
+   </p>
 
-<p style="margin:0 0 14px;">
-<strong>ルピ</strong><br>
-「えっ？ルシア、何か言った？」
-</p>
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
+    <strong>ルピ</strong><br>
+    「えっ？ ルシア、何か言った？」
+   </p>
 
-<p style="margin:0 0 14px;">
-<strong>ルシア</strong><br>
-「いや、何でもない」
-</p>
+   <p style="margin:0 0 22px !important; line-height:1.4 !important;">
+    <strong>ルシア</strong><br>
+    「いや、何でもない」
+   </p>
 
-<p style="margin:0 0 14px;">
-（しばらくして……）
-</p>
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
+    （しばらくして……）
+   </p>
 
-<img src="./images/day28_comic.png" alt="マイファミリーの大掃除を描いた漫画"
-style="display:block; width:100%; max-width:560px !important; max-height:none !important; height:auto; object-fit:contain; border-radius:12px; margin:0 auto 22px;">
+   <img src="./images/day28_comic.png" alt="マイファミリーの大掃除を描いた漫画"
+        style="display:block; width:100%; max-width:560px !important; max-height:none !important;
+        height:auto; object-fit:contain; border-radius:12px; margin:0 auto 22px;">
 
-<p style="margin:0 0 14px;">
-<strong>ルピ</strong><br>
-「……あれ？なんだか、さっきより散らかってない？」
-</p>
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
+    <strong>ルピ</strong><br>
+    「……あれ？ なんだか、さっきより散らかってない？」
+   </p>
 
-<p style="margin:0 0 14px;">
-<strong>ちびルシア</strong><br>
-「えへへ……お掃除って楽しいね！」
-</p>
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
+    <strong>ちびルシア</strong><br>
+    「えへへ……お掃除って楽しいね！」
+   </p>
 
-<p style="margin:0 0 22px;">
-<strong>ルシア</strong><br>
-「終わるのかこれ？……」
-</p>
+   <p style="margin:0 0 22px !important; line-height:1.4 !important;">
+    <strong>ルシア</strong><br>
+    「終わるのかこれ？……」
+   </p>
 
-   </div>
-
-   <p style="margin:0 0 14px;">
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
     ちゃちゃ丸は少し離れたところから見守り、テオもみんなの様子を気にかけています。
    </p>
 
-   <p style="margin:0 0 14px;">
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
     ちなみに、ノワールやルードは、ルシアが変身している間に、それぞれの姿でしっかり掃除を終わらせていた……はず？（たぶん）
    </p>
 
@@ -1866,29 +1841,28 @@ style="display:block; width:100%; max-width:560px !important; max-height:none !i
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 22px;">
 
-<div style="font-size:15px; line-height:1.4 !important; color:#777b9d; margin:0 0 20px;">
+  <div style="font-size:15px; line-height:1.4; color:#777b9d; margin:0 0 20px;">
 
-<div style="margin:0 0 14px !important; line-height:1.4 !important;">
-<strong>ルピ</strong><br>
-「こんにちは。お名前を聞いてもいい？」
-</div>
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
+    <strong>ルピ</strong><br>
+    「こんにちは。お名前を聞いてもいい？」
+   </p>
 
-<div style="margin:0 0 14px !important; line-height:1.4 !important;">
-<strong>ルナ</strong><br>
-「……えっと、それは……」
-</div>
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
+    <strong>ルナ</strong><br>
+    「……えっと、それは……」
+   </p>
 
-<div style="margin:0 0 14px !important; line-height:1.4 !important;">
-<strong>ちびルシア</strong><br>
-「妹ちゃん、恥ずかしがってるの？」
-</div>
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
+    <strong>ちびルシア</strong><br>
+    「妹ちゃん、恥ずかしがってるの？」
+   </p>
 
-<div style="margin:0 0 14px !important; line-height:1.4 !important;">
-<strong>ルナ</strong><br>
-「ち、違うもん！」
-</div>
-
-</div>
+   <p style="margin:0 0 22px !important; line-height:1.4 !important;">
+    <strong>ルナ</strong><br>
+    「ち、違うもん！」
+   </p>
+  </div>
 
   <img src="./images/day29_comic.png"
        alt="ルナとマイファミリーの出会いを描いた5コマ漫画"
@@ -1933,22 +1907,22 @@ style="display:block; width:100%; max-width:560px !important; max-height:none !i
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 22px;">
 
-    <div style="font-size:15px; line-height:1.8; color:#777b9d; text-align:center !important; margin:0 0 20px;">
+  <div style="font-size:15px; line-height:1.9; color:#777b9d; text-align:center !important; margin:0 0 20px;">
 
-   <p style="font-weight:bold; font-size:17px; color:#777b9d; text-align:center !important; margin:0 0 16px;">
-    旅立ち
-   </p>
+ <p style="font-weight:bold !important; font-size:17px; color:#777b9d; text-align:center !important; margin:0 0 12px !important; line-height:1.8 !important;">
+  旅立ち
+ </p>
 
-   <p style="margin:0 0 14px; text-align:center !important;">
-    二人が自分たちの居場所へ戻る日がやってきました。<br>
-    これまで一緒に過ごした時間を思い返すと、少し寂しい気持ちもあります。
-   </p>
+ <p style="margin:0 0 14px !important; text-align:center !important; line-height:1.8 !important;">
+  二人が自分たちの居場所へ戻る日がやってきました。<br>
+  これまで一緒に過ごした時間を思い返すと、少し寂しい気持ちもあります。
+ </p>
 
-   <p style="margin:0; text-align:center !important;">
-    でも、二人が自分らしく歩き出せることは、とても嬉しいこと。<br>
-    これからも、マイファミリーの大切な仲間であることに変わりはありません。
-   </p>
-  </div>
+ <p style="margin:0 !important; text-align:center !important; line-height:1.8 !important;">
+  でも、二人が自分らしく歩き出せることは、とても嬉しいこと。<br>
+  これからも、マイファミリーの大切な仲間であることに変わりはありません。
+ </p>
+</div>
 
   <img src="./images/day30_comic.png"
        alt="ノワールとルードとの別れを描いた4コマ漫画"
@@ -1956,31 +1930,29 @@ style="display:block; width:100%; max-width:560px !important; max-height:none !i
        max-height:none !important; height:auto; object-fit:contain;
        border-radius:12px; margin:0 auto 22px;">
 
-  <div style="font-size:15px; line-height:1.9; color:#777b9d; margin:0 0 20px;">
+  <div style="font-size:15px; line-height:1.4; color:#777b9d; margin:0 0 20px;">
 
-     <div style="font-size:15px; line-height:1.4; color:#777b9d; margin:0 0 20px;">
-
-   <p style="margin:0 0 14px;">
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
     <strong>ルピ</strong><br>
     「また会えるよね？」
    </p>
 
-   <p style="margin:0 0 14px;">
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
     <strong>ノワール</strong><br>
     「またここに遊びに来ればいい。いつでも待っている」
    </p>
 
-   <p style="margin:0 0 14px;">
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
     <strong>ルード</strong><br>
     「ここで呼んでくれたら、いつだって駆けつけるよ！」
    </p>
 
-   <p style="margin:0 0 14px;">
+   <p style="margin:0 0 14px !important; line-height:1.4 !important;">
     <strong>ルピ</strong><br>
     「約束だよ！」
    </p>
 
-   <p style="margin:0;">
+   <p style="margin:0 !important; line-height:1.4 !important;">
     <strong>ノワール・ルード</strong><br>
     「もちろんだ！」
    </p>
