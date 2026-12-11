@@ -2284,7 +2284,51 @@ extra.innerHTML = `
          });
      }
 
-     document.getElementById("modal").classList.add("show");
+     
+     // 最終上書き：日付別の指定余白を、共通レイアウト処理の後に確定する
+     if (day === 21) {
+         const firstLupiDialogue = Array.from(extra.querySelectorAll("p")).find(p =>
+             p.querySelector("strong")?.textContent.trim() === "ルピ" &&
+             p.textContent.includes("ちゃちゃ丸、ごめんね。人もたくさんいるし、連れて行けないのよ")
+         );
+         if (firstLupiDialogue) {
+             firstLupiDialogue.style.setProperty("margin-bottom", "0", "important");
+         }
+     }
+
+     if (day === 25) {
+         const presentation = Array.from(extra.querySelectorAll("div")).find(div =>
+             div.textContent.includes("待ちに待ったプレゼントの時間！") &&
+             div.textContent.includes("みんなが楽しみにしていたクリスマスプレゼント。")
+         );
+         if (presentation) {
+             presentation.style.setProperty("line-height", "1.6", "important");
+             const paragraphs = Array.from(presentation.querySelectorAll("p"));
+             paragraphs.forEach((p, index) => {
+                 p.style.setProperty("line-height", "1.6", "important");
+                 p.style.setProperty("margin-top", "0", "important");
+                 p.style.setProperty("margin-bottom", index === 0 ? "14px" : (index === 1 ? "16px" : "0"), "important");
+                 p.style.setProperty("padding", "0", "important");
+                 p.style.setProperty("text-align", "center", "important");
+             });
+         }
+     }
+
+     if (day >= 26 && day <= 30) {
+         const speakerNamesForSpacing = ["ルピ", "ルシア", "ちびルシア", "ちゃちゃ丸", "ノワール", "ルード", "テオ", "ルナ", "ノワール・ルード"];
+         extra.querySelectorAll("p").forEach(p => {
+             const speaker = p.querySelector("strong")?.textContent.trim();
+             if (!speakerNamesForSpacing.includes(speaker)) return;
+             p.style.setProperty("margin", "0 0 6px", "important");
+             p.style.setProperty("padding", "0", "important");
+             p.style.setProperty("line-height", "1.4", "important");
+             p.style.setProperty("display", "block", "important");
+             p.querySelectorAll("strong").forEach(el => el.style.setProperty("display", "block", "important"));
+             p.querySelectorAll("span").forEach(el => el.style.setProperty("display", "block", "important"));
+         });
+     }
+
+document.getElementById("modal").classList.add("show");
 }
 
 function closeModal() {
